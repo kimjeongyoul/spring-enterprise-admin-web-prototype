@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Admin Dashboard</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">VIBE ADMIN</div>
+        <div class="nav-item active" onclick="showPage('dashboard')">대시보드</div>
+        <div class="nav-item" onclick="showPage('orders')">주문 관리</div>
+        <div class="nav-item" onclick="showPage('audit')">감사 로그</div>
+        <div class="nav-item" onclick="showPage('users')">사용자 관리</div>
+    </div>
+
+    <div class="main-content">
+        <div id="dashboard" class="page">
+            <div class="header">
+                <div class="title">실시간 현황</div>
+                <button class="btn-refresh" onclick="loadStats()">새로고침</button>
+            </div>
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-title">총 사용자</div>
+                    <div id="total-users" class="card-value">-</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">오늘의 주문</div>
+                    <div id="today-orders" class="card-value">-</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">활성 결제</div>
+                    <div id="active-payments" class="card-value">-</div>
+                </div>
+            </div>
+            
+            <div class="title" style="margin-bottom: 16px;">최근 감사 로그</div>
+            <div id="audit-timeline" class="card timeline">
+                <!-- 감사 로그가 여기에 렌더링됩니다 -->
+            </div>
+        </div>
+
+        <div id="orders" class="page" style="display: none;">
+            <div class="header">
+                <div class="title">주문 관리</div>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>주문 ID</th>
+                        <th>사용자</th>
+                        <th>상태</th>
+                        <th>액션</th>
+                    </tr>
+                </thead>
+                <tbody id="order-list">
+                    <!-- 주문 내역이 여기에 렌더링됩니다 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
